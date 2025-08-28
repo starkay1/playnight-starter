@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --pn-primary:#6C5CE7;
+  --pn-success:#00CEC9;
+  --pn-warning:#FABE58;
+  --pn-danger:#D63031;
+  --pn-bg:#0F0F1A;
+  --pn-card:#1E1E2E;
+}
+body{ background: var(--pn-bg); color: #EDEDED; }

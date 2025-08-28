@@ -1,0 +1,9 @@
+{
+  "app.title": "PlayNight",
+  "nav.home": "หน้าแรก",
+  "nav.tasks": "ภารกิจ",
+  "nav.rewards": "รางวัล",
+  "hud.level": "เลเวล",
+  "hud.points": "คะแนน",
+  "console.dashboard": "แดชบอร์ด"
+}

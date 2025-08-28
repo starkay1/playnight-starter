@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: PlayNight API (MVP)
+  version: 0.1.0
+servers:
+  - url: http://localhost:3001
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /v1/hooks/pos/order-completed:
+    post:
+      summary: POS order completed hook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PosHook'
+      responses:
+        '200': { description: accepted }
+  /v1/hooks/ticket/used:
+    post:
+      summary: Ticket used hook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketHook'
+      responses:
+        '200': { description: accepted }
+  /v1/members/{id}:
+    get:
+      summary: Get member
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: member
+  /v1/quests:
+    get:
+      summary: List quests
+      responses:
+        '200': { description: ok }
+components:
+  schemas:
+    PosHook:
+      type: object
+      properties:
+        tenant_id: { type: string }
+        order_id: { type: string }
+        member_id: { type: string }
+        amount: { type: number }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              sku: { type: string }
+              qty: { type: integer }
+        payed_at: { type: string }
+        idem_key: { type: string }
+    TicketHook:
+      type: object
+      properties:
+        tenant_id: { type: string }
+        ticket_code: { type: string }
+        member_id: { type: string }
+        used_at: { type: string }
+        idem_key: { type: string }

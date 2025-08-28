@@ -1,0 +1,9 @@
+{
+  "app.title": "PlayNight",
+  "nav.home": "Home",
+  "nav.tasks": "Tasks",
+  "nav.rewards": "Rewards",
+  "hud.level": "Level",
+  "hud.points": "Points",
+  "console.dashboard": "Dashboard"
+}

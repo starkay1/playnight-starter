@@ -1,0 +1,2 @@
+import { useState } from 'react'
+export function useHUD(){ const [xp,setXp]=useState(0); const [level,setLevel]=useState(1); const [points,setPoints]=useState(0); return {xp,setXp,level,setLevel,points,setPoints} }

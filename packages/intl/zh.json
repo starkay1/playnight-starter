@@ -1,0 +1,9 @@
+{
+  "app.title": "PlayNight",
+  "nav.home": "首页",
+  "nav.tasks": "任务",
+  "nav.rewards": "奖励",
+  "hud.level": "等级",
+  "hud.points": "积分",
+  "console.dashboard": "仪表盘"
+}

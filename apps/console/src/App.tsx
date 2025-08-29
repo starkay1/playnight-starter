@@ -3,6 +3,8 @@ import { tokens } from '@playnight/config'
 import { Routes, Route, Link } from 'react-router-dom'
 import Checkin from './pages/checkin'
 import Tasks from './pages/tasks'
+import Staff from './pages/staffs'
+import Missions from './pages/missions'
 
 function Home(){
   return (
@@ -21,11 +23,15 @@ export default function App(){
         <Link to="/">Home</Link>
         <Link to="/checkin">Check-in</Link>
         <Link to="/tasks">Tasks</Link>
+        <Link to="/staffs">Staff</Link>
+        <Link to="/missions">Missions</Link>
       </nav>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/checkin" element={<Checkin />} />
         <Route path="/tasks" element={<Tasks />} />
+        <Route path="/staffs" element={<Staff />} />
+        <Route path="/missions" element={<Missions />} />
       </Routes>
     </div>
   )

@@ -1,0 +1,73 @@
+- title: "Epic A｜核心数据层 & API"
+  body: |
+    - [ ] Prisma ORM + schema.prisma
+    - [ ] Migration + Seed 脚本
+    - [ ] API: /members CRUD
+    - [ ] API: /quests CRUD + 状态机
+    - [ ] API: /points 收支
+    - [ ] API: /wallet 充值/消费/退款
+    - [ ] Webhook: pos/order-completed
+    - [ ] Webhook: ticket/used
+    - [ ] JWT + RBAC (admin/manager/staff/member)
+    - [ ] 请求日志 + 审计日志
+  labels: [Epic, Backend]
+
+- title: "Epic B｜员工端 MVP"
+  body: |
+    - [ ] HUD + 今日收益面板
+    - [ ] 任务列表（个人任务 + 协作任务）
+    - [ ] 完成/撤销任务 → 调 API
+    - [ ] 排行榜（业绩/好评度）
+    - [ ] 服务呼叫派单（member 触发 → staff 接收）
+    - [ ] 离线/弱网队列缓存 + 自动补偿
+  labels: [Epic, Frontend]
+
+- title: "Epic C｜管理端 Console MVP"
+  body: |
+    - [ ] 仪表盘（营业额/客流/任务完成率）
+    - [ ] Boss 血条模式（目标进度条）
+    - [ ] 任务编排器（KPI → 自动拆分 → 派发）
+    - [ ] 等级/权限编辑器（员工/会员）
+    - [ ] 奖励/工资池（任务=收入系数）
+    - [ ] 财务报表（日/周/月报 + 三账一致）
+    - [ ] 风控面板（异常拉新/异常积分/设备掉线）
+  labels: [Epic, Frontend, Backend]
+
+- title: "Epic D｜客人端 MVP（轻量）"
+  body: |
+    - [ ] 注册/登录
+    - [ ] 签到打卡（到店核销）
+    - [ ] 钱包充值/消费
+    - [ ] 等级展示（经验条）
+    - [ ] 存酒背包（存入/取出）
+  labels: [Epic, Frontend]
+
+- title: "Epic E｜国际化 & 本地化"
+  body: |
+    - [ ] i18n: en/th/zh 全词条
+    - [ ] 动态切换语言
+    - [ ] 多货币：THB/USD/CNY/EUR
+    - [ ] 支付接口：PromptPay/LINE Pay 占位
+    - [ ] Stripe/Visa/WeChatPay 预留
+    - [ ] 本地化皮肤：泰国风格、中国节庆、欧美轻量
+  labels: [Epic, Enhancement]
+
+- title: "Epic F｜系统增强"
+  body: |
+    - [ ] MSW/Faker 场景（活动夜、高峰、弱网）
+    - [ ] k6 压测脚本（验票、POS、任务完成）
+    - [ ] P95 < 150ms
+    - [ ] Edge 容灾 PoC（本地 PG/Redis）
+    - [ ] AI 辅助复盘报告（营业额/任务 ROI）
+    - [ ] AI 排班（峰谷建议）
+  labels: [Epic, Infra, AI]
+
+- title: "Epic G｜运营 & 商用化"
+  body: |
+    - [ ] Dockerfile + Kubernetes 清单
+    - [ ] CI/CD: GitHub Actions
+    - [ ] 演示 Demo（活动夜战报）
+    - [ ] 功能截图自动导出
+    - [ ] SaaS 多租户隔离
+    - [ ] 租户级配置（任务模板/皮肤/支付）
+  labels: [Epic, DevOps]

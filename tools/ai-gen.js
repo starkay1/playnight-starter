@@ -236,19 +236,23 @@ for (const line of lines) {
 }
 
 // ===== Git + PR =====
-try {
-  sh('git config user.name "ai-runner"');
-  sh('git config user.email "ai-runner@windsurf.local"');
-  const slug = lines[0].replace(/[^\w-]+/g, "_").slice(0, 40) || "gen";
-  const branch = `ai/${slug}-${Date.now()}`;
-  sh(`git checkout -b ${branch}`);
-  if (!sh("git status --porcelain")) { console.log("ℹ️ 无变更，跳过提交/PR"); process.exit(0); }
-  sh("git add -A");
-  sh(`git commit -m ${JSON.stringify("chore(ai): " + dsl.slice(0, 120))}`);
-  sh(`git push -u origin ${branch}`);
-  const pr = sh(`gh pr create --base main --head ${branch} --title ${JSON.stringify("Auto Gen")} --body ${JSON.stringify(dsl)}`);
-  console.log("✅ PR created:", pr);
-} catch (e) {
-  console.error("❌ Git/PR 出错:", e.message);
-  process.exit(1);
+if (!process.env.NO_PR) {
+  try {
+    sh('git config user.name "ai-runner"');
+    sh('git config user.email "ai-runner@windsurf.local"');
+    const slug = lines[0].replace(/[^\w-]+/g, "_").slice(0, 40) || "gen";
+    const branch = `ai/${slug}-${Date.now()}`;
+    sh(`git checkout -b ${branch}`);
+    if (!sh("git status --porcelain")) { console.log("ℹ️ 无变更，跳过提交/PR"); process.exit(0); }
+    sh("git add -A");
+    sh(`git commit -m ${JSON.stringify("chore(ai): " + dsl.slice(0, 120))}`);
+    sh(`git push -u origin ${branch}`);
+    const pr = sh(`gh pr create --base main --head ${branch} --title ${JSON.stringify("Auto Gen")} --body ${JSON.stringify(dsl)}`);
+    console.log("✅ PR created:", pr);
+  } catch (e) {
+    console.error("❌ Git/PR 出错:", e.message);
+    process.exit(1);
+  }
+} else {
+  console.log('⏭️  NO_PR=1 set, skipping Git/PR steps.');
 }

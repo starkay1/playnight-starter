@@ -11,6 +11,7 @@ import checkin from './routes/checkin';
 
 const app = express()
 app.use(cors())
+app.use('/v1/tasks', tasks);
 app.use('/v1/checkin', checkin);
 app.use(bodyParser.json())
 

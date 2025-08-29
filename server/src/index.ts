@@ -8,9 +8,11 @@ import staffs from './routes/staffs';
 import missions from './routes/missions';
 import auth from './routes/auth';
 import checkin from './routes/checkin';
+import members from './routes/members';
 
 const app = express()
 app.use(cors())
+app.use('/v1/members', members);
 app.use('/v1/auth', auth);
 app.use('/v1/missions', missions);
 app.use('/v1/staffs', staffs);

@@ -3,9 +3,11 @@ import express from 'express'
 import cors from 'cors'
 import bodyParser from 'body-parser'
 import checkin from './routes/checkin'
+import checkin from './routes/checkin';
 
 const app = express()
 app.use(cors())
+app.use('/v1/checkin', checkin);
 app.use(bodyParser.json())
 
 app.get('/health', (_,res)=> res.json({ok:true}))

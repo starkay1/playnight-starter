@@ -12,7 +12,10 @@ const path = require("path");
 const { execSync } = require("child_process");
 
 // ===== 读取 DSL =====
-const dsl = (process.argv.slice(2).join(" ") || "").trim();
+// Support pnpm/npm "--" arg separator by stripping a leading "--"
+const rawArgs = process.argv.slice(2);
+const argsNoDash = rawArgs[0] === "--" ? rawArgs.slice(1) : rawArgs;
+const dsl = (argsNoDash.join(" ") || "").trim();
 if (!dsl) {
   console.error('❌ 缺少 DSL。示例：/gen page path=apps/console/src/pages/checkin.tsx title="Check-in"');
   process.exit(1);

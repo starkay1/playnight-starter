@@ -2,6 +2,7 @@ import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import bodyParser from 'body-parser'
+import checkin from './routes/checkin'
 
 const app = express()
 app.use(cors())
@@ -26,6 +27,7 @@ app.get('/v1/members/:id',(req,res)=>{
 app.get('/v1/quests',(_,res)=>{
   res.json([{id:'q1',title:'Check-in today',reward:50,progress:0},{id:'q2',title:'Sell 3 bottles',reward:300,progress:66}])
 })
+app.use('/v1/checkin', checkin)
 
 const port = process.env.PORT || 3001
 app.listen(port, ()=> console.log('PlayNight API listening on', port))

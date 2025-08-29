@@ -14,9 +14,11 @@ import wallettxs from './routes/wallettxs';
 import referrals from './routes/referrals';
 import orders from './routes/orders';
 import wallettopup from './routes/wallettopup';
+import walletredeem from './routes/walletredeem';
 
 const app = express()
 app.use(cors())
+app.use('/v1/walletredeem', walletredeem);
 app.use('/v1/wallettopup', wallettopup);
 app.use('/v1/orders', orders);
 app.use('/v1/referrals', referrals);

@@ -11,9 +11,11 @@ import checkin from './routes/checkin';
 import members from './routes/members';
 import viplevels from './routes/viplevels';
 import wallettxs from './routes/wallettxs';
+import referrals from './routes/referrals';
 
 const app = express()
 app.use(cors())
+app.use('/v1/referrals', referrals);
 app.use('/v1/wallettxs', wallettxs);
 app.use('/v1/viplevels', viplevels);
 app.use('/v1/members', members);

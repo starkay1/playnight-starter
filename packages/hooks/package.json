@@ -2,5 +2,12 @@
   "name": "@playnight/hooks",
   "version": "0.0.1",
   "private": true,
-  "main": "index.ts"
+  "main": "index.ts",
+  "peerDependencies": {
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "react": "^18.2.0"
+  }
 }

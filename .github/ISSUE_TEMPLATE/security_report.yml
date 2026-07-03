@@ -1,0 +1,46 @@
+name: Security-safe report
+description: Report non-exploitable security concerns publicly, or use private maintainer contact for exploitable vulnerabilities
+title: "[Security]: "
+labels: ["security", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not disclose exploitable vulnerabilities, real secrets, customer data, or attack payloads in a public issue.
+        For exploitable vulnerabilities, use the maintainer contact channel described in SECURITY.md.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the concern without exposing secrets or exploit details.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Secrets handling
+        - Authentication / authorization
+        - Tenant isolation
+        - Wallet / rewards safety
+        - Dependency risk
+        - Documentation risk
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Potential impact
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Suggested mitigation
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checklist
+      options:
+        - label: I did not include real secrets, customer data, or executable exploit details.
+          required: true

@@ -2,3 +2,7 @@ packages:
   - apps/*
   - packages/*
   - server
+onlyBuiltDependencies:
+  - esbuild
+allowBuilds:
+  esbuild: true

@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173",
-    "build": "tsc && vite build",
+    "build": "tsc --noEmit && vite build",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "node -e \"console.log('No console tests yet; add coverage in v0.2.')\"",
     "preview": "vite preview"
   },
   "dependencies": {
